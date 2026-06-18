@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✨ Love & Fashion: Story Mode ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>✨ Love & Fashion ✨</h1>
+      <p id="game-subtitle">A Cute Choice-Driven Dress Up Story</p>
+    </header>
+
+    <!-- STORY SCREEN -->
+    <div id="story-screen" class="story-container hidden">
+      <div class="scene-background" id="scene-bg">
+        <div class="character-stage">
+          <div id="boy-avatar" class="avatar hidden"></div>
+          <div id="girl-avatar" class="avatar"></div>
+        </div>
+      </div>
+      
+      <div class="dialogue-box">
+        <h3 id="speaker-name">Character</h3>
+        <p id="dialogue-text">Dialogue goes here...</p>
+        <div id="story-choices" class="choices-container"></div>
+      </div>
+    </div>
+
+    <!-- MAIN GAME LAYOUT -->
+    <main class="layout" id="dressup-screen">
+      <section class="panel preview-panel" aria-label="Character preview">
+        <svg id="character" viewBox="0 0 400 600" role="img" aria-label="Dress-up character">
+          <defs>
+            <linearGradient id="skinGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFEBE3" />
+              <stop offset="100%" stop-color="#FFD1C1" />
+            </linearGradient>
+            <linearGradient id="blushGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FF8FA3" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#FF8FA3" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="eyeGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#402010" />
+              <stop offset="100%" stop-color="#1A0A05" />
+            </linearGradient>
+            <linearGradient id="y2kMetal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e8e8e8" />
+              <stop offset="50%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#b0b0b0" />
+            </linearGradient>
+          </defs>
+
+          <!-- 1. BASE BODY -->
+          <g id="base-character">
+            <!-- Shadow under feet -->
+            <ellipse cx="200" cy="410" rx="90" ry="15" fill="#FFB8C9" opacity="0.4" />
+            
+            <!-- Legs -->
+            <path d="M175 340 Q170 380 173 400 Q178 405 188 400 Q192 380 190 340 Z" fill="url(#skinGradient)" />
+            <path d="M225 340 Q230 380 227 400 Q222 405 212 400 Q208 380 210 340 Z" fill="url(#skinGradient)" />
+            
+            <!-- Arms -->
+            <path d="M140 250 Q110 290 115 330 Q123 340 133 330 Q135 290 150 255 Z" fill="url(#skinGradient)" />
+            <path d="M260 250 Q290 290 285 330 Q277 340 267 330 Q265 290 250 255 Z" fill="url(#skinGradient)" />
+            
+            <!-- Torso -->
+            <path d="M150 250 Q200 230 250 250 L240 340 Q200 355 160 340 Z" fill="url(#skinGradient)" />
+            
+            <!-- Neck -->
+            <rect x="188" y="190" width="24" height="40" rx="10" fill="url(#skinGradient)" />
+            
+            <!-- Base Head Shape -->
+            <path d="M135 140 C135 70, 265 70, 265 140 C265 195, 235 215, 200 215 C165 215, 135 195, 135 140 Z" fill="url(#skinGradient)" />
+          </g>
+
+          <!-- 2. CLOTHES & HAIR -->
+          <g id="outfit-layers"></g>
+
+          <!-- 3. FACE DETAILS -->
+          <g id="face-elements">
+            <!-- Face Skin Patch (Fixes hair covering face) -->
+            <path d="M135 130 Q200 95 265 130 C265 195, 235 215, 200 215 C165 215, 135 195, 135 130 Z" fill="url(#skinGradient)" />
+
+            <!-- Left Eye -->
+            <ellipse cx="175" cy="145" rx="15" ry="18" fill="url(#eyeGradient)" />
+            <circle cx="171" cy="138" r="6" fill="#FFF" />
+            <circle cx="180" cy="150" r="2.5" fill="#FFF" />
+            <path d="M158 135 Q175 123 192 138" stroke="#1A0A05" stroke-width="3.5" fill="none" stroke-linecap="round" />
+            
+            <!-- Right Eye -->
+            <ellipse cx="225" cy="145" rx="15" ry="18" fill="url(#eyeGradient)" />
+            <circle cx="221" cy="138" r="6" fill="#FFF" />
+            <circle cx="230" cy="150" r="2.5" fill="#FFF" />
+            <path d="M208 135 Q225 123 242 138" stroke="#1A0A05" stroke-width="3.5" fill="none" stroke-linecap="round" />
+            
+            <!-- Cute Blushing Cheeks -->
+            <ellipse cx="155" cy="165" rx="14" ry="8" fill="url(#blushGradient)" />
+            <ellipse cx="245" cy="165" rx="14" ry="8" fill="url(#blushGradient)" />
+            
+            <!-- Tiny Cute Nose & Sweet Smile -->
+            <circle cx="200" cy="162" r="2" fill="#E08A9A" opacity="0.7" />
+            <path d="M192 178 Q200 188 208 178" stroke="#E08A9A" stroke-width="3.5" fill="none" stroke-linecap="round" />
+          </g>
+        </svg>
+      </section>
+
+      <!-- Outfit Selection Panel -->
+      <section class="panel picker-panel" aria-label="Outfit picker">
+        <div class="tab-row" id="style-tabs" aria-label="Fashion style"></div>
+        <div class="tab-row" id="category-tabs" aria-label="Clothing category"></div>
+        <div class="item-grid" id="item-grid" aria-label="Outfit items"></div>
+        
+        <div class="actions">
+          <button type="button" class="action-btn primary" id="btn-random">Randomize ✨</button>
+          <button type="button" class="action-btn" id="btn-reset">Reset</button>
+          <button type="button" class="action-btn success-btn" id="btn-finish-outfit">Ready for the Date! 💕</button>
+        </div>
+        <div class="summary" id="outfit-summary"></div>
+      </section>
+    </main>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
